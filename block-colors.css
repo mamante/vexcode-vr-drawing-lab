@@ -1,0 +1,4 @@
+/* Shared My Blocks styling across all three pages. */
+.block.custom { background: #cf3e83 !important; color: #fff !important; }
+.block.custom::after { background: #cf3e83; }
+@media print { .block.custom { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

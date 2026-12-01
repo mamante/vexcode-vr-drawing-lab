@@ -1,0 +1,1 @@
+(()=>{const jump=document.getElementById('solutionJump');if(jump)jump.addEventListener('click',()=>{if(TeacherMode.active())document.getElementById('reveal')?.click()||(!document.getElementById('reveal')&&document.getElementById('guide')?.click());});})();

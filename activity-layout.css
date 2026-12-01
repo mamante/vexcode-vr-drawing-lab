@@ -1,0 +1,11 @@
+/* Shared responsive layout for Initials and Custom Art. */
+@media screen {
+main .layout {grid-template-columns:repeat(2,minmax(0,1fr));}
+main .layout > div, main .layout .panel, main .layout .code-columns > * {min-width:0;max-width:100%;}
+main .layout .canvas {width:100%;height:auto;max-height:none;margin-inline:auto;}
+main .layout .teacher-plan-scroll, main .layout .stack, main .layout .guide-detail, main .layout #studentMoves, main .layout #worksheet, main .layout #planning {max-width:100%;overflow-x:auto;}
+html.teacher-mode main .layout {grid-template-columns:minmax(0,1fr);}
+html.teacher-mode main .layout > div {width:100%;}
+html.teacher-mode main .layout .canvas {max-width:760px;}
+}
+@media screen and (max-width:850px) {main .layout {grid-template-columns:minmax(0,1fr);} main .layout .code-columns.both {grid-template-columns:minmax(0,1fr);}}
