@@ -1,0 +1,12 @@
+.native-vr-export{margin:16px 0;padding:14px;border:1px solid #cad4df;border-radius:6px;background:#f5f8fc;color:#172333}
+.native-vr-export summary{cursor:pointer;font-weight:700;color:#173e68}
+.native-vr-export label{display:block;margin:10px 0}
+.native-vr-stack{max-height:600px;overflow:auto;padding:16px;background:#e7edf3;border-radius:5px;display:flex;align-items:flex-start;flex-direction:column;gap:0}
+.native-vr-block{--block:#2779bd;position:relative;background:var(--block);color:#fff;padding:8px 14px 8px 18px;border:1px solid #0002;border-radius:4px;font:600 13px/1.4 system-ui,sans-serif;white-space:nowrap;min-height:30px;box-sizing:border-box}
+.native-vr-block::after{content:'';position:absolute;left:15px;bottom:-5px;width:18px;height:6px;background:var(--block);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);z-index:1}
+.native-vr-block:last-child::after{display:none}
+.native-vr-block.native-event{--block:#b77b09;border-radius:12px 12px 4px 4px}
+.native-vr-block.native-pen{--block:#9250ac}
+.native-vr-block.native-control{--block:#a75e12}
+.native-vr-block.native-comment{--block:#676d76}
+@media print{.native-vr-export{display:none}}
