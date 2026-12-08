@@ -48,7 +48,7 @@ The lab provides graduated support so students can work independently before req
 | **Plan It** | Develop a design and write original pseudocode, with an option to download the plan. |
 | **Guide Me** | Generate suggested pseudocode and a coordinate-based program plan when additional support is needed. Students determine headings, distances, and pen control. |
 | **Check My Work** | Calculate movements, check answers, and preview a student-entered sequence of headings, distances, and pen positions. |
-| **Show Solution** | Provide educators with complete reference plans and code representations through Teacher Mode. |
+| **Show Solution** | Provide educators with complete reference plans, code representations, and native Blocks project export through Teacher Mode. |
 
 Students do not need to use every tool to complete the activity. Planning and programming independently remain the primary goals.
 
@@ -60,12 +60,43 @@ Students do not need to use every tool to complete the activity. Planning and pr
 
 - Complete pseudocode and movement plans
 - Visual Blocks instructions and Python reference code, with copy and download options where available
+- Downloadable native VEXcode VR Blocks projects (`.vrblocks`) and an illustrative connected-block preview
 - Curved lettering and adjustable curve detail in the Initials workspace
 - Adjustable numerical precision and predicted position error
-- Sequential or reusable My Blocks / function-based program structures
+- Sequential or reusable My Blocks / function-based program structures in the reference views
 - Optional optimization of consecutive straight movements
 
 Teacher Mode is a classroom scaffolding mechanism, not secure authentication. The public website must not be used to protect confidential information or sensitive assessment materials.
+
+## Native VEXcode VR Blocks Export
+
+Teachers can generate an editable VEXcode VR project from either the Initials or Custom Art workspace. The native exporter uses the same command model as the existing reference code tools, retaining the selected movement precision, optimization, and pen commands. All generation occurs in the browser; no additional server, API key, or subscription is required by the Drawing Lab.
+
+### Teacher workflow
+
+1. Open Initials or Custom Art and prepare a drawing.
+2. Enter Teacher Mode and open **Show Solution**.
+3. Expand **Native VEXcode VR Blocks export** and review the connected-block preview.
+4. If the reference uses My Blocks, choose **Native My Blocks** or **Sequential Blocks**, then select **Download VEXcode VR Blocks (.vrblocks)**.
+5. Open [VEXcode VR](https://vr.vex.com/) (not VEXcode V5) and load the downloaded project from your device.
+6. Verify that the free **Art Canvas** playground is selected, run the program, and compare the result with the drawing preview.
+7. Inspect and modify the actual Blocks in VEXcode VR as needed.
+
+The preview on the Drawing Lab is illustrative, not an embedded VEXcode VR editor. The downloaded `.vrblocks` file contains the editable program.
+
+### Current capabilities and limitations
+
+| Feature | Native export behavior |
+| --- | --- |
+| Sequential movement | Connected native drivetrain blocks, including absolute headings and distances |
+| Robot setup | Drive and turn velocity blocks |
+| Drawing | Pen up/down and supported black, red, green, and blue colors |
+| Precision and optimization | Inherits the settings of the shared command model |
+| My Blocks | Native definitions, calls and numerical parameters are preserved when Native My Blocks is selected; Sequential Blocks expands procedures and substitutes their arguments. |
+| Comments | Optional experimental comment blocks; disabled by default |
+| Playground | Generated projects contain Art Canvas metadata (`ArtCanvas`), based on a native VEXcode VR 4.70.1 project. Verify playground selection after import. |
+
+VEXcode VR controls its own project format and runtime; future changes to that format may require compatibility updates. Always verify the downloaded program in VEXcode VR before using it as a classroom reference.
 
 ## Classroom Connections
 
@@ -98,7 +129,7 @@ The planning grid uses a 10 × 10 grid representing 2,000 × 2,000 mm, with 200 
 
 The Drawing Lab uses an ideal geometric preview rather than a physics simulation. Actual robot motion, pen placement, starting position, rounding, and canvas boundaries can affect results. The preview is not a substitute for testing in VEXcode VR or documenting the actual program.
 
-The activities can be completed using Blocks and Art Canvas on the free VEXcode VR tier. Python is provided as a reference for comparing programming representations; running Python text projects requires a supported paid license. Generated visual block instructions are reference material, not importable VEXcode VR project files.
+The activities can be completed using Blocks and Art Canvas on the free VEXcode VR tier. Python is provided as a reference for comparing programming representations; running Python text projects requires a supported paid license. Visual block instructions are reference material; the separate Teacher Mode native export generates importable `.vrblocks` projects.
 
 ## Resource Files
 
@@ -111,14 +142,43 @@ The repository contains the static HTML, CSS, and JavaScript used to deliver the
 | `resources.html` | Programming examples, best practices, and enrichment |
 | `grid-workspace.css` / `grid-workspace.js` | Shared planning grid and workspace features |
 | `student-guide.js` | Student planning and guidance tools |
-| `code-tools.js` | Shared code representation and programming utilities |
+| `code-tools.js` | Shared command model, code representations, planning, and programming utilities |
+| `vrblocks-export.js` | Native `.vrblocks` serialization, procedure expansion, preview generation, and download controls |
+| `vrblocks-export.css` | Connected-block preview and export interface styling |
 | `letter-styles.js` | Lettering geometry and style definitions |
 | `teacher-mode.css` / `teacher-mode.js` | Teacher reference interface and mode controls |
 | `site-chrome.css`, `block-colors.css`, `learning-stages.css`, `activity-layout.css` | Shared navigation, visual styling, and activity layouts |
 
 The public repository does not host protected PLTW instructional documents, classroom assignment submissions, or student records. Assigned materials are distributed separately through Technology B Google Classroom.
 
-The site is designed to run in a web browser; the actual VR robot programs are built and executed separately in VEXcode VR. Educators exploring the source can open `index.html` with the accompanying assets or use a local static web server.
+The site is designed to run in a web browser; actual VR robot programs are built or loaded and executed separately in VEXcode VR.
+
+## Technical Architecture
+
+The website runs as static assets on GitHub Pages. The shared code generator (`code-tools.js`) builds a command model containing the main program and optional procedure definitions. Pseudocode, block instructions, Python reference code, and the program plan derive from that model. The native exporter (`vrblocks-export.js`) consumes the same model, preserves native procedures or expands them with their arguments, and serializes the resulting program into Blockly XML embedded in a VEXcode VR JSON project container (file format 2.0.0). The export preview and download use the same prepared program.
+
+## Local Development and Testing
+
+From the repository root, start a local static server:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://localhost:8000/ in a browser. Use a separate Git branch for experimental changes and stop the server with Control+C when finished.
+
+Before publishing changes, verify:
+
+- Student Mode does not display teacher solution or native export controls.
+- Initials and Custom Art reference solutions update when drawing settings change.
+- Native export previews and downloaded projects reflect the current drawing, precision, pen colors, and optimization settings.
+- Both sequential and procedural reference programs export and execute correctly (test native definitions, numeric parameters, repeated calls and expanded sequential equivalents).
+- Downloaded files load in VEXcode VR and draw the expected design on Art Canvas.
+- Existing planning tools, Python export, and teacher controls continue to work.
+
+### Ongoing maintenance
+
+- Validate optional comment blocks against native projects.
 
 ## About the Developer
 

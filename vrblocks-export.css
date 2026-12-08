@@ -10,3 +10,7 @@
 .native-vr-block.native-control{--block:#a75e12}
 .native-vr-block.native-comment{--block:#676d76}
 @media print{.native-vr-export{display:none}}
+.native-vr-export [hidden]{display:none!important}
+.native-vr-group{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 16px}
+.native-vr-group:last-child{margin-bottom:0}
+.native-vr-block.native-custom{--block:#cf3e83}
