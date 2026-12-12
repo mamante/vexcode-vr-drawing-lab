@@ -1,5 +1,10 @@
 /* Coordinates are relative to the center of the lower-left planning cell. */
-window.PlanningGrid={markup(step=200,show=false){let out='<rect x="-100" y="-100" width="2000" height="2000" fill="white" stroke="#607e9b" stroke-width="4"/>';
+window.PlanningGrid={
+// Actual spawn is (900,900) in our relative planning coordinates.
+// The lower-left drawing origin is (0,0), not the actual spawn.
+setupPath(show=true){return show?'<g pointer-events="none" aria-hidden="true"><path d="M900 900 V1800 H0" fill="none" stroke="#d77a20" stroke-width="6" stroke-dasharray="20 12" stroke-linejoin="round"/><path d="M880 1760 L900 1800 L920 1760 M40 1780 L0 1800 L40 1820" fill="none" stroke="#d77a20" stroke-width="6" stroke-linejoin="round"/></g>':'';},
+startMarkers(){return '<g pointer-events="none"><rect x="882" y="882" width="36" height="36" rx="5" fill="#183b60" stroke="white" stroke-width="3"/><path d="M890 899 L900 888 L910 899" stroke="white" stroke-width="3" fill="none"/><text x="900" y="855" text-anchor="middle" font-size="36" font-weight="bold" fill="#183b60" stroke="white" stroke-width="5" paint-order="stroke">Robot start (center)</text><circle cx="0" cy="1800" r="18" fill="#168452" stroke="white" stroke-width="3"/><text x="22" y="1845" font-size="34" font-weight="bold" fill="#14633f" stroke="white" stroke-width="5" paint-order="stroke">Drawing origin</text></g>';},
+markup(step=200,show=false){let out='<rect x="-100" y="-100" width="2000" height="2000" fill="white" stroke="#607e9b" stroke-width="4"/>';
 if(show&&step<200){for(let n=0;n<=1800;n+=step){out+=`<path d="M${n} -100 V1900 M-100 ${1800-n} H1900" stroke="#b5c6d7" stroke-width="1.8" stroke-dasharray="5 5"/>`;}}
 for(let n=-100;n<=1900;n+=200)out+=`<path d="M${n} -100 V1900 M-100 ${n} H1900" stroke="#718da9" stroke-width="3.8"/>`;
 for(let n=0;n<=1800;n+=200){out+=`<text x="${n}" y="1945" text-anchor="middle" font-size="33" fill="#344e67">${n}</text><text x="-120" y="${1800-n+10}" text-anchor="end" font-size="33" fill="#344e67">${n}</text>`;}

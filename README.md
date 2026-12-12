@@ -125,7 +125,7 @@ The activities support a progression from structured practice to original design
 6. Build the program, including any required pen-up positioning, then run, test, and refine it.
 7. Capture a screenshot of the actual VEXcode VR code and playground and complete the assigned classroom document.
 
-The planning grid uses a 10 × 10 grid representing 2,000 × 2,000 mm, with 200 mm major grid spaces. Its relative origin is the center of the lower-left cell. The recommended drawing area spans 1,800 mm between outer cell centers.
+The planning grid uses a 10 × 10 grid representing 2,000 × 2,000 mm, with 200 mm major grid spaces. Art Canvas resets the robot to the playground center. Our relative drawing origin is the center of the lower-left cell, 900 mm south and 900 mm west of the modeled spawn. Both workspaces show the actual start, dashed pen-up setup and drawing origin. Generated programs already include this setup once. Student-numbered plans and Check My Work begin at the drawing origin after setup. Saved artwork coordinates are unchanged. The recommended drawing area spans 1,800 mm between outer cell centers.
 
 The Drawing Lab uses an ideal geometric preview rather than a physics simulation. Actual robot motion, pen placement, starting position, rounding, and canvas boundaries can affect results. The preview is not a substitute for testing in VEXcode VR or documenting the actual program.
 
