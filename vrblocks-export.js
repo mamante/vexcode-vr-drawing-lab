@@ -32,6 +32,8 @@ const DrawingVRBlocks = (() => {
             result.push({kind:m[1]+'Velocity',n:val(m[2])});
           } else if ((m=/^drivetrain\.turn_to_heading\(([^,]+), DEGREES\)$/.exec(py))) {
             result.push({kind:'heading',n:val(m[1])});
+          } else if ((m=/^drivetrain\.turn_for\((LEFT|RIGHT), ([^,]+), DEGREES\)$/.exec(py))) {
+            result.push({kind:'turn',direction:m[1].toLowerCase(),n:val(m[2])});
           } else if ((m=/^drivetrain\.drive_for\((FORWARD|REVERSE), ([^,]+), MM\)$/.exec(py))) {
             result.push({kind:'drive',direction:m[1]==='FORWARD'?'fwd':'rev',n:val(m[2])});
           } else if ((m=/^pen\.move\((UP|DOWN)\)$/.exec(py))) {
@@ -85,6 +87,7 @@ const DrawingVRBlocks = (() => {
         case 'driveVelocity': return ['pg_drivetrain_set_drive_velocity',field('UNITS','pct')+num('VELOCITY',c.n,scope,'math_number',50)];
         case 'turnVelocity': return ['pg_drivetrain_set_turn_velocity',field('UNITS','pct')+num('VELOCITY',c.n,scope,'math_number',50)];
         case 'heading': return ['pg_drivetrain_turn_to_heading',field('anddontwait_mutator','false')+num('HEADING',c.n,scope,'math_number',90)];
+        case 'turn': return ['pg_drivetrain_turn_for',field('TURNDIRECTION',c.direction)+field('anddontwait_mutator','false')+num('AMOUNT',c.n,scope,'math_number',90)];
         case 'drive': return ['pg_drivetrain_drive_for',field('DIRECTION',c.direction)+field('UNITS','mm')+field('anddontwait_mutator','false')+num('AMOUNT',c.n,scope)];
         case 'pen': return ['pg_looks_move_pen',field('DIRECTIONS',c.position)];
         case 'color': if(!colors[c.color])throw Error('Unsupported pen color');return ['pg_looks_set_pen_color',field('COLORS',c.color.toLowerCase())];
@@ -117,6 +120,7 @@ const DrawingVRBlocks = (() => {
       case 'driveVelocity':return ['drive','set drive velocity to '+n+' %'];
       case 'turnVelocity':return ['drive','set turn velocity to '+n+' %'];
       case 'heading':return ['drive','turn to heading '+n+' degrees'];
+      case 'turn':return ['drive','turn '+c.direction+' for '+n+' degrees'];
       case 'drive':return ['drive','drive '+(c.direction==='rev'?'reverse':'forward')+' for '+n+' mm'];
       case 'pen':return ['pen','move pen '+c.position];
       case 'color':return ['pen','set pen color to '+c.color.toLowerCase()];

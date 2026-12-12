@@ -35,7 +35,7 @@ Image tracing works best with simple, high-contrast line art. Imported images ar
 
 ### Programming Resources
 
-The reference page supports students as they develop good programming habits. It includes a worked letter L example, sequential and modular block programming examples, heading and distance calculations, pen control, debugging strategies, lettering design comparisons, and optional enrichment involving reusable procedures, repeat loops, and polygon-based curve approximation.
+The reference page supports students as they develop good programming habits. It includes a worked letter L example, sequential and modular block programming examples, turning methods and distance calculations, pen control, debugging strategies, lettering design comparisons, and optional enrichment involving reusable procedures, repeat loops, and polygon-based curve approximation.
 
 ## Learning Workflow
 
@@ -46,8 +46,8 @@ The lab provides graduated support so students can work independently before req
 | Learning stage | Purpose |
 | --- | --- |
 | **Plan It** | Develop a design and write original pseudocode, with an option to download the plan. |
-| **Guide Me** | Generate suggested pseudocode and a coordinate-based program plan when additional support is needed. Students determine headings, distances, and pen control. |
-| **Check My Work** | Calculate movements, check answers, and preview a student-entered sequence of headings, distances, and pen positions. |
+| **Guide Me** | Generate suggested pseudocode and a coordinate-based program plan when additional support is needed. Students determine relative turns (or optional absolute headings), distances, and pen control. |
+| **Check My Work** | Calculate movements, check answers, and preview a student-entered sequence of relative turns or absolute headings, distances, and pen positions. |
 | **Show Solution** | Provide educators with complete reference plans, code representations, and native Blocks project export through Teacher Mode. |
 
 Students do not need to use every tool to complete the activity. Planning and programming independently remain the primary goals.
@@ -88,7 +88,7 @@ The preview on the Drawing Lab is illustrative, not an embedded VEXcode VR edito
 
 | Feature | Native export behavior |
 | --- | --- |
-| Sequential movement | Connected native drivetrain blocks, including absolute headings and distances |
+| Sequential movement | Connected native drivetrain blocks, including relative turns (default), absolute headings (optional), and distances |
 | Robot setup | Drive and turn velocity blocks |
 | Drawing | Pen up/down and supported black, red, green, and blue colors |
 | Precision and optimization | Inherits the settings of the shared command model |
@@ -107,7 +107,7 @@ The Drawing Lab connects introductory robotics with concepts across technology e
 | Algorithm design | Break a drawing into an ordered sequence of robot movements. |
 | Pseudocode | Describe program behavior before constructing executable instructions. |
 | Coordinate geometry | Identify start and end points and calculate movement distances. |
-| Measurement and headings | Apply millimeters, absolute headings, and diagonal distance calculations. |
+| Measurement and turning | Apply millimeters, left/right turns, optional absolute headings, and diagonal distance planning. |
 | Sequencing and state | Coordinate drivetrain commands with pen position and color. |
 | Modularity and iteration | Explore reusable My Blocks and repeat loops when appropriate. |
 | Testing and debugging | Compare predicted and actual drawings, identify errors, and revise instructions. |
@@ -119,7 +119,7 @@ The activities support a progression from structured practice to original design
 
 1. Open the [VEXcode VR Drawing Lab](https://mamante.github.io/vexcode-vr-drawing-lab/).
 2. Begin with Initials or Custom Art and develop a design on the planning grid.
-3. Write pseudocode and calculate the required headings, distances, and pen positions.
+3. Write pseudocode and calculate the required turns (or headings), distances, and pen positions.
 4. Use the optional planning guide and checking tools as needed.
 5. Open [VEXcode VR](https://vr.vex.com/) and select a Blocks project with the Art Canvas playground.
 6. Build the program, including any required pen-up positioning, then run, test, and refine it.
@@ -154,6 +154,12 @@ The public repository does not host protected PLTW instructional documents, clas
 The site is designed to run in a web browser; actual VR robot programs are built or loaded and executed separately in VEXcode VR.
 
 ## Technical Architecture
+
+### Turning methods
+
+Relative left/right turns are the default in both workspaces. Students can choose absolute compass headings instead without changing the design. Student worksheets and previews follow the selected method, and each method keeps separate answers while the page is open. The pen-up setup starts at the Art Canvas center facing up, turns right 180°, drives 900 mm, turns right 90°, drives 900 mm, and turns right 90° to face up at the drawing origin. Include the setup once.
+
+`turn-tools.js` converts the existing coordinate-based absolute command model to relative turns and checks procedure entry orientations. Native export emits `pg_drivetrain_turn_for` for relative turns and `pg_drivetrain_turn_to_heading` for headings. `node test-turn-modes.js` checks path equivalence, setup, sequential and modular exports, and student answer handling. Actual runtime in VEXcode VR must also be tested.
 
 The website runs as static assets on GitHub Pages. The shared code generator (`code-tools.js`) builds a command model containing the main program and optional procedure definitions. Pseudocode, block instructions, Python reference code, and the program plan derive from that model. The native exporter (`vrblocks-export.js`) consumes the same model, preserves native procedures or expands them with their arguments, and serializes the resulting program into Blockly XML embedded in a VEXcode VR JSON project container (file format 2.0.0). The export preview and download use the same prepared program.
 
