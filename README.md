@@ -2,6 +2,8 @@
 
 **PLTW Gateway · Automation and Robotics — Interactive Classroom Resource**
 
+**Version:** 2.2.0 — Guided Drawing Plans & Test in VEXcode VR
+
 **Live Website:** https://mamante.github.io/vexcode-vr-drawing-lab/
 
 ## About This Project
@@ -45,9 +47,9 @@ The lab provides graduated support so students can work independently before req
 
 | Learning stage | Purpose |
 | --- | --- |
-| **Plan It** | Develop a design and write original pseudocode, with an option to download the plan. |
-| **Guide Me** | Generate suggested pseudocode and a coordinate-based program plan when additional support is needed. Students determine relative turns (or optional absolute headings), distances, and pen control. |
-| **Check My Work** | Calculate movements, check answers, and preview a student-entered sequence of relative turns or absolute headings, distances, and pen positions. |
+| **Plan It** | Develop a design and write original pseudocode. Optional Show distances / Show turns overlays, direction arrows, and a complete numbered movement list help students compare their estimates. |
+| **Guide Me** | Generate suggested pseudocode and a coordinate-based program plan when additional support is needed. Students estimate relative turns (or optional absolute headings) and distances. Guide Me reveals both hints in the same numbered movement list instead of showing a separate plan. The full pseudocode download contains the setup, relative turns (or headings), distances, and finish instructions; students decide pen positions. |
+| **Test & Refine** | Build the program directly in VEXcode VR, test one section at a time, and adjust turns, distances and pen positions. |
 | **Show Solution** | Provide educators with complete reference plans, code representations, and native Blocks project export through Teacher Mode. |
 
 Students do not need to use every tool to complete the activity. Planning and programming independently remain the primary goals.
@@ -120,12 +122,12 @@ The activities support a progression from structured practice to original design
 1. Open the [VEXcode VR Drawing Lab](https://mamante.github.io/vexcode-vr-drawing-lab/).
 2. Begin with Initials or Custom Art and develop a design on the planning grid.
 3. Write pseudocode and calculate the required turns (or headings), distances, and pen positions.
-4. Use the optional planning guide and checking tools as needed.
+4. Use the optional planning guide as needed. Test directly in VEXcode VR.
 5. Open [VEXcode VR](https://vr.vex.com/) and select a Blocks project with the Art Canvas playground.
 6. Build the program, including any required pen-up positioning, then run, test, and refine it.
 7. Capture a screenshot of the actual VEXcode VR code and playground and complete the assigned classroom document.
 
-The planning grid uses a 10 × 10 grid representing 2,000 × 2,000 mm, with 200 mm major grid spaces. Art Canvas resets the robot to the playground center. Our relative drawing origin is the center of the lower-left cell, 900 mm south and 900 mm west of the modeled spawn. Both workspaces show the actual start, dashed pen-up setup and drawing origin. Generated programs already include this setup once. Student-numbered plans and Check My Work begin at the drawing origin after setup. Saved artwork coordinates are unchanged. The recommended drawing area spans 1,800 mm between outer cell centers.
+The planning grid uses a 10 × 10 grid representing 2,000 × 2,000 mm, with 200 mm major grid spaces. Art Canvas resets the robot to the playground center. Our relative drawing origin is the center of the lower-left cell, 900 mm south and 900 mm west of the modeled spawn. Both workspaces show the actual start, dashed pen-up setup and drawing origin. Generated programs already include this setup once. Student-numbered plans begin at the drawing origin after setup. Saved artwork coordinates are unchanged. The recommended drawing area spans 1,800 mm between outer cell centers.
 
 The Drawing Lab uses an ideal geometric preview rather than a physics simulation. Actual robot motion, pen placement, starting position, rounding, and canvas boundaries can affect results. The preview is not a substitute for testing in VEXcode VR or documenting the actual program.
 
@@ -142,6 +144,7 @@ The repository contains the static HTML, CSS, and JavaScript used to deliver the
 | `resources.html` | Programming examples, best practices, and enrichment |
 | `grid-workspace.css` / `grid-workspace.js` | Shared planning grid and workspace features |
 | `student-guide.js` | Student planning and guidance tools |
+| `planning-hints.js` | Optional grid overlay, movement list, and shared hint values |
 | `code-tools.js` | Shared command model, code representations, planning, and programming utilities |
 | `vrblocks-export.js` | Native `.vrblocks` serialization, procedure expansion, preview generation, and download controls |
 | `vrblocks-export.css` | Connected-block preview and export interface styling |
@@ -157,7 +160,7 @@ The site is designed to run in a web browser; actual VR robot programs are built
 
 ### Turning methods
 
-Relative left/right turns are the default in both workspaces. Students can choose absolute compass headings instead without changing the design. Student worksheets and previews follow the selected method, and each method keeps separate answers while the page is open. The pen-up setup starts at the Art Canvas center facing up, turns right 180°, drives 900 mm, turns right 90°, drives 900 mm, and turns right 90° to face up at the drawing origin. Include the setup once.
+Relative left/right turns are the default in both workspaces. Students can choose absolute compass headings instead without changing the design. The suggested movements and pseudocode follow the selected turning method. Students check their actual program in VEXcode VR rather than re-entering moves on this site. The pen-up setup starts at the Art Canvas center facing up, turns right 180°, drives 900 mm, turns right 90°, drives 900 mm, and turns right 90° to face up at the drawing origin. Include the setup once.
 
 `turn-tools.js` converts the existing coordinate-based absolute command model to relative turns and checks procedure entry orientations. Native export emits `pg_drivetrain_turn_for` for relative turns and `pg_drivetrain_turn_to_heading` for headings. `node test-turn-modes.js` checks path equivalence, setup, sequential and modular exports, and student answer handling. Actual runtime in VEXcode VR must also be tested.
 
@@ -173,14 +176,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open http://localhost:8000/ in a browser. Use a separate Git branch for experimental changes and stop the server with Control+C when finished.
 
+Run `node test-turn-modes.js` for the exporter and existing worksheet checks and `node test-planning-hints.js` for hint value, label layout, and movement replay checks.
+
 Before publishing changes, verify:
+
+- Both student planning grids start with distance and turn hints off; toggle each independently, switch turning methods, change letters, dimensions, strokes and imported artwork. Check the numbered movement list, estimated travel, Guide Me button (reveals both switches and scrolls to the same movement list), and full pseudocode download and direction arrows. Hidden pen-up paths are not labeled; all moves remain in the list. Check crowded art and full-screen mode, and verify hints do not intercept clicks. Teacher Mode does not show the student hint controls.
 
 - Student Mode does not display teacher solution or native export controls.
 - Initials and Custom Art reference solutions update when drawing settings change.
 - Native export previews and downloaded projects reflect the current drawing, precision, pen colors, and optimization settings.
 - Both sequential and procedural reference programs export and execute correctly (test native definitions, numeric parameters, repeated calls and expanded sequential equivalents).
 - Downloaded files load in VEXcode VR and draw the expected design on Art Canvas.
-- Existing planning tools, Python export, and teacher controls continue to work.
+- Existing planning tools, Python export, and teacher controls continue to work. The student command-entry worksheet and simulator are no longer displayed; the Test & Refine checklist links to VEXcode VR.
 
 ### Ongoing maintenance
 

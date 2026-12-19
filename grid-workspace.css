@@ -36,3 +36,10 @@ main .layout .grid-workspace .canvas{max-width:min(820px,max(480px,calc(100dvh -
 .grid-focus-controls .grid-scale{margin-top:0;}
 @media(max-width:720px){.grid-focus-layout{display:flex;flex-direction:column;height:auto;}.grid-focus-layout .grid-focus-canvas{width:100%;height:auto;}.grid-focus-controls{height:auto;width:100%;overflow:visible;}}
 }
+
+/* Shared Castle Crasher-style student hints */
+.teacher-mode [data-student-hints],#movementHints[hidden]{display:none!important}
+.planning-hints{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;border:1px solid #c8d7e5;border-radius:5px;padding:6px 12px;margin:12px 0;color:#183b60}
+.planning-hints legend{font-weight:600;font-size:14px;padding:0 5px}.planning-hints label{display:flex;align-items:center;gap:6px;margin:2px 0}
+#movementHints{margin:12px 0;padding:12px;border:1px solid #c8d7e5;border-radius:5px;background:#fff}#movementHints h3{margin:0 0 6px}#movementHints p{margin:6px 0;font-size:13px}#hintMoves{padding-left:34px;margin:10px 0;max-height:260px;overflow:auto;border-top:1px solid #e2e7ee}#hintMoves li{padding:7px 8px;border-bottom:1px solid #e2e7ee;font-size:14px;font-weight:600;color:#183b60}#hintMoves li::marker{color:#246bbd;font-weight:700}#hintTitle:focus{outline:2px solid #246bbd;outline-offset:3px}
+@media print{#hintMoves{max-height:none;overflow:visible}}
