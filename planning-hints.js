@@ -13,8 +13,31 @@ const DrawingHints=(()=>{
   const turnText=mode==='heading'?'Heading '+row.turn.split(' ')[0]:row.turn;
   return [turn?turnText:'',distance?'Drive '+row.distance+' mm':''].filter(Boolean).join(' · ');
  }
+ const setupTitle='Robot Initialization — Complete Once';
+ const drawingTitle='Drawing Movements';
+ const penReminder='Choose the pen position before each drive.';
+ const finishText='Raise the pen and stop the project.';
+ function setupSteps(mode='relative'){
+  return T.setupText(mode).replace(/\.$/,'').split('; ').map(step=>step.charAt(0).toUpperCase()+step.slice(1)+'.');
+ }
  function planText(data,mode='relative'){
-  return ['Suggested pseudocode','','Setup (before Movement 1): '+T.setupText(mode),'Choose pen position before driving.','',...data.map(row=>row.number+'. '+instruction(row,mode)),'','Finish: Raise the pen and stop.','Test and refine in VEXcode VR.'].join('\n');
+  return ['Suggested pseudocode','',setupTitle,...setupSteps(mode).map(step=>'- '+step),'',drawingTitle,penReminder,...data.map(row=>row.number+'. '+instruction(row,mode)),'','Finish',finishText,'Test and refine in VEXcode VR.'].join('\n');
+ }
+ function renderPlanSections(panel,list,summary,data,opts){
+  const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
+  let setup=panel.querySelector('#hintInitialization'),drawing=panel.querySelector('#hintDrawingTitle'),finish=panel.querySelector('#hintFinish');
+  if(!setup){
+   setup=make('div');setup.id='hintInitialization';
+   setup.append(make('h4',setupTitle),make('ul'));
+   drawing=make('div');drawing.id='hintDrawingTitle';drawing.append(make('h4',drawingTitle),make('p',penReminder));
+   finish=make('div');finish.id='hintFinish';finish.append(make('h4','Finish'),make('p',finishText));
+   panel.insertBefore(setup,summary);
+   panel.insertBefore(drawing,summary);
+   list.after(finish);
+  }
+  setup.hidden=drawing.hidden=finish.hidden=!data.length;
+  setup.querySelector('ul').replaceChildren(...setupSteps(opts.mode).map(step=>make('li',step)));
+  document.getElementById('hintTitle').textContent=opts.distance&&opts.turn?'Suggested pseudocode':'Suggested movements';
  }
  function settings(){return {distance:!!document.getElementById('showDistances')?.checked,turn:!!document.getElementById('showTurns')?.checked,mode:T.mode()};}
  function layout(data,paths,{distance=false,turn=false,travel=true,numbers=true}={}){
@@ -56,8 +79,9 @@ const DrawingHints=(()=>{
   document.getElementById('downloadHints').disabled=!data.length;
   svg.querySelector('.drawing-hint-overlay')?.remove();
   if(!visible)return;
-  for(const row of data){const li=document.createElement('li');li.textContent=movementText(row,opts);list.append(li);}
   const summary=document.getElementById('hintSummary');
+  renderPlanSections(panel,list,summary,data,opts);
+  for(const row of data){const li=document.createElement('li');li.textContent=opts.distance&&opts.turn?instruction(row,opts.mode):movementText(row,opts);list.append(li);}
   summary.textContent=data.length?[opts.distance?'Estimated travel: '+data.reduce((s,r)=>s+r.distance,0).toLocaleString('en-US')+' mm (after setup)':'',data.length+' movements'].filter(Boolean).join(' · '):'Choose a letter or draw at least one segment to see hints.';
   const result=layout(data,paths,{...opts,travel:document.getElementById('travel').checked,numbers:document.getElementById('numbers').checked});
   const ns='http://www.w3.org/2000/svg',make=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;};
